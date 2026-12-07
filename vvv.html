@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Закат: Волк, Кролик и Машина</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body, html {
+        width: 100%; height: 100%;
+        overflow: hidden;
+        font-family: sans-serif;
+        background: linear-gradient(to bottom,
+            #1a1a3e 0%, #4a2c6e 20%, #a5426b 40%,
+            #e8724c 55%, #f5a623 68%, #ffcc66 78%,
+            #8B6914 85%, #4a3520 100%);
+    }
+
+    .scene { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+
+    .sun {
+        position: absolute;
+        bottom: 32%;
+        right: 20%;
+        width: clamp(70px, 15vw, 160px);
+        height: clamp(70px, 15vw, 160px);
+        background: radial-gradient(circle, #fff7b0 0%, #ffcc33 40%, #ff8800 80%, transparent 100%);
+        border-radius: 50%;
+        box-shadow: 0 0 60px 30px rgba(255, 180, 50, 0.4);
+        z-index: 0;
+        animation: sunset 6s ease-in-out infinite alternate;
+    }
+    @keyframes sunset {
+        from { opacity: 0.85; transform: scale(1); }
+        to   { opacity: 1;    transform: scale(1.03); }
+    }
+
+    .cloud {
+        position: absolute; height: 4vh;
+        background: rgba(255, 180, 120, 0.35);
+        border-radius: 50%; z-index: 0; filter: blur(8px);
+    }
+    .cloud::before, .cloud::after {
+        content: ''; position: absolute; background: inherit; border-radius: 50%;
+    }
+    .cloud::before { width: 60%; height: 160%; top: -50%; left: 20%; }
+    .cloud::after  { width: 40%; height: 130%; top: -30%; left: 50%; }
+    .c1 { top: 12%; left: 10%; width: 20vw; }
+    .c2 { top: 18%; left: 55%; width: 25vw; height: 3vh; }
+    .c3 { top: 8%;  left: 35%; width: 15vw; height: 2.5vh; }
+
+    .hills { position: absolute; bottom: 22%; width: 100%; height: 18%; z-index: 1; }
+    .hill {
+        position: absolute; bottom: 0; width: 40vw; height: 100%;
+        background: linear-gradient(to bottom, #5a3a2a, #3a2518);
+        border-radius: 50% 50% 0 0;
+    }
+    .hill:nth-child(1) { left: -5vw; height: 80%; }
+    .hill:nth-child(2) { left: 25vw; height: 100%; background: linear-gradient(to bottom, #6b4430, #4a3020); }
+    .hill:nth-child(3) { left: 60vw; height: 90%; }
+    .hill:nth-child(4) { left: 85vw; height: 75%; background: linear-gradient(to bottom, #5a3a2a, #3a2518); }
+
+    .rabbit-container {
+        position: absolute;
+        bottom: 24%;
+        left: 5%;
+        width: clamp(80px, 12vw, 140px);
+        z-index: 2;
+        animation: floatRabbit 3s ease-in-out infinite alternate;
+    }
+    .rabbit-svg { width: 100%; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); overflow: visible; }
+    
+    .balloon {
+        position: absolute; width: 35%; height: 45%; border-radius: 50%;
+        z-index: -1; box-shadow: inset -3px -3px 8px rgba(0,0,0,0.3);
+    }
+    .b1 { top: -50%; left: -20%; background: radial-gradient(circle at 30% 30%, #ff6b6b, #cc0000); animation: floatBalloon 2.5s ease-in-out infinite alternate; }
+    .b2 { top: -70%; left: 20%; background: radial-gradient(circle at 30% 30%, #4ecdc4, #008080); animation: floatBalloon 2.8s ease-in-out 0.2s infinite alternate; }
+    .b3 { top: -60%; left: 60%; background: radial-gradient(circle at 30% 30%, #ffe66d, #cc9900); animation: floatBalloon 2.2s ease-in-out 0.5s infinite alternate; }
+
+    @keyframes floatRabbit {
+        from { transform: translateY(0); }
+        to   { transform: translateY(-3px); }
+    }
+    @keyframes floatBalloon {
+        from { transform: translateY(0) rotate(-2deg); }
+        to   { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    .road {
+        position: absolute; bottom: 0; width: 100%; height: 24%;
+        background: linear-gradient(to bottom, #2a2a2a 0%, #1a1a1a 100%);
+        border-top: 4px solid #ffcc66; z-index: 3; overflow: hidden;
+    }
+    .road-lines {
+        position: absolute; top: 50%; left: 0; width: 200%; height: 1.2%;
+        transform: translateY(-50%);
+        background: repeating-linear-gradient(90deg, #ffcc66 0%, #ffcc66 4%, transparent 4%, transparent 10%);
+        animation: moveRoad 0.5s linear 0s 8;
+    }
+
+    .car {
+        position: absolute;
+        bottom: 18%;
+        left: -40vw;
+        width: clamp(150px, 32vw, 320px);
+        z-index: 4;
+        animation: drive 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0s forwards;
+    }
+    .car-body { position: relative; width: 100%; height: clamp(50px, 9vw, 85px); }
+    .car-main {
+        position: absolute; bottom: 0; width: 100%; height: 70%;
+        background: linear-gradient(to bottom, #cc1a22, #8a1015 60%, #6a0c10);
+        border-radius: 8px 12px 4px 4px;
+        box-shadow: inset 0 3px 6px rgba(255,255,255,0.3), 0 4px 10px rgba(0,0,0,0.5);
+    }
+    .car-cabin {
+        position: absolute; bottom: 45%; right: 22%; width: 38%; height: 55%;
+        background: linear-gradient(to bottom, #333, #1a1a1a);
+        border-radius: 40% 40% 0 0; border: 2px solid #888;
+        box-shadow: inset 0 0 8px rgba(255,200,100,0.2);
+    }
+    .car-cabin::after {
+        content: ''; position: absolute; top: 10%; left: 10%; width: 40%; height: 60%;
+        background: linear-gradient(135deg, rgba(255,255,200,0.35), transparent); border-radius: 40%;
+    }
+    .wheel {
+        position: absolute; bottom: -1.8vw; width: clamp(20px, 4.5vw, 40px); height: clamp(20px, 4.5vw, 40px);
+        background: radial-gradient(circle, #555 30%, #222 70%);
+        border-radius: 50%; border: 3px solid #999; box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+        animation: spin 0.35s linear 0s 11.4; z-index: 5;
+    }
+    .wheel.front { right: 14%; }
+    .wheel.back  { left: 14%; }
+    .number {
+        position: absolute; bottom: 15%; left: 50%; transform: translateX(-50%);
+        font-weight: bold; color: #fff; font-size: clamp(12px, 2.2vw, 22px);
+        background: rgba(0,0,0,0.45);
+        padding: 1px 8px; border-radius: 10px; letter-spacing: 1px;
+    }
+    .exhaust {
+        position: absolute; bottom: 25%; left: -1vw; width: 2.5vw; height: 0.9vw;
+        background: #666; border-radius: 3px;
+    }
+
+    .character {
+        position: absolute;
+        bottom: 18%;
+        left: 15vw;
+        width: clamp(70px, 14vw, 130px);
+        z-index: 5; opacity: 0;
+        animation: exitCar 1s ease-out 4.3s forwards;
+    }
+    .wolf-svg {
+        width: 100%; height: auto;
+        filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
+    }
+    .wolf-svg .arm {
+        transform-origin: 75% 55%;
+        animation: wave 0.6s ease-in-out 5.3s infinite alternate;
+    }
+
+    .restart-btn {
+        position: absolute;
+        top: max(24px, env(safe-area-inset-top));
+        left: 50%;
+        transform: translateX(-50%) translateY(-80px);
+        z-index: 20;
+        padding: 12px 28px;
+        font-size: clamp(14px, 2vw, 18px);
+        font-weight: bold;
+        color: #fff;
+        background: linear-gradient(to bottom, #e8724c, #a5426b);
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+        transition: transform 0.35s ease, opacity 0.35s ease;
+        opacity: 0;
+        white-space: nowrap;
+    }
+    .restart-btn.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .restart-btn:hover { background: linear-gradient(to bottom, #f5a623, #e8724c); }
+
+    @keyframes moveRoad {
+        from { transform: translateX(0) translateY(-50%); }
+        to   { transform: translateX(-10%) translateY(-50%); }
+    }
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+    }
+    @keyframes wave {
+        0%   { transform: rotate(0deg); }
+        100% { transform: rotate(-45deg); }
+    }   
+
+    @media (max-width: 480px) {
+        .car { width: 50vw; }
+        .character { width: 22vw; }
+        .rabbit-container { width: 18vw; left: 3%; bottom: 25%; }
+        .car-body { height: 12vw; }
+        .wheel { width: 6vw; height: 6vw; bottom: -2.5vw; }
+        
+        @keyframes drive {
+            0%   { left: -50vw; }
+            100% { left: 44vw; }
+        }
+        @keyframes exitCar {
+            0%   { opacity: 0; left: 44vw; transform: scale(0.7); }
+            30%  { opacity: 1; left: 48vw; transform: scale(1); }
+            100% { opacity: 1; left: 62vw; transform: scale(1); }
+        }
+    }
+
+    @media (min-width: 481px) and (max-width: 1024px) {
+        .car { width: 35vw; }
+        .character { width: 15vw; }
+        .rabbit-container { width: 13vw; }
+        
+        @keyframes drive {
+            0%   { left: -40vw; }
+            100% { left: 58vw; }
+        }
+        @keyframes exitCar {
+            0%   { opacity: 0; left: 58vw; transform: scale(0.7); }
+            30%  { opacity: 1; left: 60vw; transform: scale(1); }
+            100% { opacity: 1; left: 72vw; transform: scale(1); }
+        }
+    }
+
+    @media (min-width: 1025px) {
+        .car { width: 28vw; }
+        .character { width: 12vw; }
+        .rabbit-container { width: 10vw; }
+        
+        @keyframes drive {
+            0%   { left: -35vw; }
+            100% { left: 65vw; }
+        }
+        @keyframes exitCar {
+            0%   { opacity: 0; left: 65vw; transform: scale(0.7); }
+            30%  { opacity: 1; left: 67vw; transform: scale(1); }
+            100% { opacity: 1; left: 78vw; transform: scale(1); }
+        }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+        .car { width: 25vw; bottom: 15%; }
+        .character { width: 10vw; bottom: 15%; }
+        .rabbit-container { width: 10vw; bottom: 20%; }
+        .road { height: 30%; }
+        .hills { bottom: 28%; }
+        
+        @keyframes drive {
+            0%   { left: -30vw; }
+            100% { left: 65vw; }
+        }
+        @keyframes exitCar {
+            0%   { opacity: 0; left: 65vw; transform: scale(0.7); }
+            30%  { opacity: 1; left: 67vw; transform: scale(1); }
+            100% { opacity: 1; left: 78vw; transform: scale(1); }
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="scene" id="scene">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+
+    <div class="hills">
+        <div class="hill"></div>
+        <div class="hill"></div>
+        <div class="hill"></div>
+        <div class="hill"></div>
+    </div>
+
+    <div class="rabbit-container">
+        <div class="balloon b1"></div>
+        <div class="balloon b2"></div>
+        <div class="balloon b3"></div>
+        <svg class="rabbit-svg" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 -20 Q10 20 15 60" fill="none" stroke="#fff" stroke-width="1" opacity="0.6"/>
+            <path d="M40 -40 Q30 10 15 60" fill="none" stroke="#fff" stroke-width="1" opacity="0.6"/>
+            <path d="M80 -30 Q50 15 15 60" fill="none" stroke="#fff" stroke-width="1" opacity="0.6"/>
+            <path d="M35 60 Q50 50 65 60 L70 90 L30 90 Z" fill="#7CB342" stroke="#222" stroke-width="2"/>
+            <path d="M30 90 L50 90 L70 90 L65 110 L55 110 L50 100 L45 110 L35 110 Z" fill="#00897B" stroke="#222" stroke-width="2"/>
+            <path d="M38 110 L35 120 M62 110 L65 120" stroke="#E0AC69" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="30" cy="120" rx="8" ry="4" fill="#f4f4f4" stroke="#222" stroke-width="2"/>
+            <ellipse cx="70" cy="120" rx="8" ry="4" fill="#f4f4f4" stroke="#222" stroke-width="2"/>
+            <ellipse cx="50" cy="45" rx="15" ry="18" fill="#E0AC69" stroke="#222" stroke-width="2"/>
+            <ellipse cx="40" cy="20" rx="5" ry="15" fill="#E0AC69" stroke="#222" stroke-width="2" transform="rotate(-15 40 20)"/>
+            <ellipse cx="60" cy="20" rx="5" ry="15" fill="#E0AC69" stroke="#222" stroke-width="2" transform="rotate(15 60 20)"/>
+            <circle cx="45" cy="42" r="3" fill="#4FC3F7" stroke="#222" stroke-width="1"/>
+            <circle cx="55" cy="42" r="3" fill="#4FC3F7" stroke="#222" stroke-width="1"/>
+            <path d="M45 50 Q50 55 55 50" fill="none" stroke="#222" stroke-width="2"/>
+            <path d="M35 65 L20 45" fill="none" stroke="#7CB342" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="15" cy="60" r="5" fill="#E0AC69" stroke="#222" stroke-width="1"/>
+            <path d="M20 45 L15 60" fill="none" stroke="#E0AC69" stroke-width="5" stroke-linecap="round"/>
+            <path d="M65 65 L85 75" fill="none" stroke="#E0AC69" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <div class="road">
+        <div class="road-lines"></div>
+    </div>
+
+    <div class="car">
+        <div class="car-body">
+            <div class="exhaust"></div>
+            <div class="car-main"></div>
+            <div class="car-cabin"></div>
+            <div class="number">13</div>
+            <div class="wheel back"></div>
+            <div class="wheel front"></div>
+        </div>
+    </div>
+
+    <div class="character">
+        <svg class="wolf-svg" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+            <path d="M35 50 Q50 40 65 50 L70 100 L30 100 Z" fill="#F8BBD0" stroke="#222" stroke-width="2"/>
+            <path d="M40 50 L50 60 L60 50" fill="none" stroke="#222" stroke-width="2"/>
+            <path d="M30 100 L50 100 L70 100 L65 145 L55 145 L50 120 L45 145 L35 145 Z" fill="#222" stroke="#222" stroke-width="2"/>
+            <ellipse cx="40" cy="145" rx="10" ry="5" fill="#888" stroke="#222" stroke-width="2"/>
+            <ellipse cx="60" cy="145" rx="10" ry="5" fill="#888" stroke="#222" stroke-width="2"/>
+            <ellipse cx="50" cy="30" rx="18" ry="15" fill="#999" stroke="#222" stroke-width="2"/>
+            <path d="M40 25 L25 35 L40 40 Z" fill="#999" stroke="#222" stroke-width="2"/>
+            <circle cx="28" cy="35" r="4" fill="#222"/>
+            <path d="M40 15 L35 0 L45 10 Z" fill="#999" stroke="#222" stroke-width="2"/>
+            <path d="M60 15 L65 0 L55 10 Z" fill="#999" stroke="#222" stroke-width="2"/>
+            <circle cx="45" cy="25" r="4" fill="#fff" stroke="#222" stroke-width="1"/>
+            <circle cx="55" cy="25" r="4" fill="#fff" stroke="#222" stroke-width="1"/>
+            <circle cx="46" cy="25" r="1.5" fill="#222"/>
+            <circle cx="56" cy="25" r="1.5" fill="#222"/>
+            <path d="M35 55 L20 80 L30 95" fill="none" stroke="#F8BBD0" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="30" cy="95" r="5" fill="#999" stroke="#222" stroke-width="1"/>
+            <g class="arm">
+                <path d="M65 55 L85 50 L95 30" fill="none" stroke="#F8BBD0" stroke-width="10" stroke-linecap="round"/>
+                <circle cx="95" cy="30" r="6" fill="#999" stroke="#222" stroke-width="1"/>
+            </g>
+        </svg>
+    </div>
+</div>
+
+<button class="restart-btn" id="restartBtn"> Повторить</button>
+
+<script>
+    const restartBtn = document.getElementById('restartBtn');
+
+    setTimeout(() => restartBtn.classList.add('show'), 6500);
+
+    restartBtn.addEventListener('click', () => {
+        restartBtn.classList.remove('show');
+        const oldScene = document.getElementById('scene');
+        const newScene = oldScene.cloneNode(true);
+        oldScene.parentNode.replaceChild(newScene, oldScene);
+        setTimeout(() => restartBtn.classList.add('show'), 6500);
+    });
+</script>
+
+</body>
+</html>
